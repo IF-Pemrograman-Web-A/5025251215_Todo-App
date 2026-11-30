@@ -1,42 +1,63 @@
-# E05 - The Offline Abyss (Progressive Web App)
+# E06 - The Endpoint of Portals (RESTful API)
 
-## Fitur yang Diimplementasikan
-Pada tugas ini, aplikasi Todo List dikembangkan menjadi sebuah Progressive Web App (PWA). Terdapat beberapa fitur utama yang diimplementasikan:
+## Identitas
+- **Nama:** M Adhwa Athallah Tsani Anargya
+- **NRP:** 5025251215
+- **Kelas:** A
 
-1. **Web App Manifest:** Menambahkan file `manifest.json` beserta icon (192x192 dan 512x512) untuk memenuhi syarat *installability*, sehingga aplikasi dapat dipasang (install) pada perangkat pengguna dengan mode tampilan `standalone`.
-2. **Service Worker (Precaching):** Mengimplementasikan `sw.js` untuk melakukan *precaching* pada aset *App Shell* (file CSS, JS, Icon) serta menyediakan halaman `offline.html` sebagai cadangan.
-3. **Strategi Caching:** Menerapkan strategi *Network First* dengan *fallback to cache*. Aplikasi akan selalu mengutamakan pengambilan data terbaru dari server. Apabila koneksi terputus, Service Worker akan mengambil aset dari Cache Storage atau menampilkan halaman `offline.html`.
-4. **Custom Install Button:** Menambahkan tombol install pada antarmuka yang memanfaatkan event `beforeinstallprompt` dari browser.
+## Deskripsi Implementasi
+Pada tahap E06 ini, backend aplikasi Todo List dimigrasi menjadi arsitektur **RESTful API** (`api.php`) berbasis format **JSON** menggunakan PDO. Frontend (`index.php` dan `script.js`) diperbarui untuk mengonsumsi endpoint API secara asinkron menggunakan Fetch API (`GET`, `POST`, `PUT`, dan `DELETE`) tanpa memuat ulang halaman.
+
+## Daftar Endpoint & HTTP Response Code
+| Method | Endpoint | Fungsi | Status Sukses | Status Error |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api.php?type={type}` | Mengambil daftar tugas berdasarkan kategori | `200 OK` | - |
+| `GET` | `/api.php?id={id}` | Mengambil detail satu tugas berdasarkan ID | `200 OK` | `404 Not Found` |
+| `POST` | `/api.php` | Menambahkan tugas baru | `201 Created` | `400 Bad Request` |
+| `PUT` | `/api.php?id={id}` | Memperbarui data tugas berdasarkan ID | `200 OK` | `400 Bad Request`, `404 Not Found` |
+| `DELETE` | `/api.php?id={id}` | Menghapus tugas berdasarkan ID | `200 OK` | `400 Bad Request`, `404 Not Found` |
 
 ---
 
-## Bukti Pengerjaan (Screenshots)
+## Bukti Pengujian API (Screenshots)
 
-### 1. DevTools - Manifest
-<img width="1470" height="956" alt="Screenshot 2026-11-02 at 16 43 42" src="https://github.com/user-attachments/assets/a8a00061-318c-473d-8b16-16a85a2b0bc9" />
+### 1. GET All Tasks (`200 OK`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 27 40" src="https://github.com/user-attachments/assets/dac5b69f-1f8a-4ef8-baaa-34988e8ed52c" />
+<br>
+
+### 2. GET Task Not Found (`404 Not Found`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 27 47" src="https://github.com/user-attachments/assets/500cdecc-a6f1-4026-a5da-b50a1f3d693f" />
+<br>
+
+### 3. POST Create Task (`201 Created`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 27 58" src="https://github.com/user-attachments/assets/3f7e8216-b286-4ec6-9c16-1b01a8410385" />
+<br>
+
+### 4. POST Validation Error (`400 Bad Request`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 28 11" src="https://github.com/user-attachments/assets/325de272-090d-4707-9f79-35e7943cff40" />
+<br>
+
+### 5. PUT Update Task (`200 OK`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 41 21" src="https://github.com/user-attachments/assets/198b9e1d-0e5f-47db-8763-2e2cf3e92e76" />
+<br>
+
+### 6. PUT Task Not Found (`404 Not Found`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 41 36" src="https://github.com/user-attachments/assets/647173b7-f80b-4b6f-9e97-b8d310a4c138" />
+<br>
+
+### 7. DELETE Task (`200 OK`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 31 13" src="https://github.com/user-attachments/assets/6b6c75b6-1f6d-4728-af6d-38705c20c428" />
+<br>
 
 
-**Penjelasan:** 
-Berdasarkan hasil inspeksi pada tab *Application > Manifest*, browser berhasil membaca file `manifest.json` dengan baik. Informasi identitas aplikasi seperti *name*, *short_name*, *theme_color*, serta *icons* (192x192 dan 512x512) termuat dengan sempurna. Hal ini membuktikan bahwa aplikasi telah memenuhi kriteria dasar sebagai PWA yang dapat di-install.
-
-### 2. DevTools - Cache Storage
-<img width="1470" height="956" alt="Screenshot 2026-11-02 at 16 43 29" src="https://github.com/user-attachments/assets/27ac3bc3-3e64-455a-a469-6756e972be43" />
-
-
-**Penjelasan:** 
-Berdasarkan inspeksi pada tab *Application > Cache Storage* (folder `todo-pwa-v1`), Service Worker berhasil menyimpan aset *App Shell* ke dalam memori browser. Aset yang berhasil di-cache meliputi `style.css`, `script.js`, `offline.html`, serta file icon. Hal ini membuktikan bahwa proses *precaching* berjalan dengan sukses.
-
-### 3. Tombol Install PWA
-<img width="444" height="237" alt="Screenshot 2026-11-02 at 16 44 18" src="https://github.com/user-attachments/assets/72f3aac4-f13a-4553-90f7-f6cca45fd4b5" />
-
-
-**Penjelasan:** 
-Gambar di atas menunjukkan antarmuka tombol **"📲 Install App"** yang muncul di bawah tombol *Light Mode*. Tombol ini muncul secara otomatis karena browser mendeteksi adanya event `beforeinstallprompt` (kriteria PWA terpenuhi). Apabila tombol ditekan, browser akan memunculkan dialog untuk meng-install aplikasi web ini.
-
-### 4. Uji Coba Mode Offline
-<img width="1470" height="956" alt="Screenshot 2026-11-02 at 16 44 56" src="https://github.com/user-attachments/assets/ccc031e5-b8d7-4e95-8cd2-aae8856bbd19" />
-
-
-**Penjelasan:** 
-Pengujian dilakukan dengan mengaktifkan mode *"Offline"* pada DevTools, kemudian melakukan *refresh* halaman `index.php`. Karena halaman tersebut membutuhkan koneksi ke database MySQL (*server-side*), data tugas tidak dapat dimuat. Namun, Service Worker berhasil mencegat *request* yang gagal tersebut dan mengembalikan halaman `offline.html` dari Cache Storage. Dengan demikian, aplikasi tidak mengalami *blank screen* saat koneksi terputus.
-
+### 8. DELETE Task Not Found (`404 Not Found`)
+<br>
+<img width="1470" height="956" alt="Screenshot 2026-11-30 at 14 31 17" src="https://github.com/user-attachments/assets/0ab67ece-8b8e-4c67-8f89-70c71ea6cef3" />
+<br>
